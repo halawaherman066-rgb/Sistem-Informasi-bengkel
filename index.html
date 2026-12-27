@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistem Informasi Bengkel - Herman Halawa</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f3f4f6}
+.login{max-width:380px;margin:60px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 20px #0002;text-align:center}
+.login h2{color:#1e40af;margin-bottom:5px}input,button{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#1e40af;color:#fff;border:0;cursor:pointer;font-weight:bold}
+.layout{display:flex;min-height:100vh}.side{background:#1e40af;color:#fff;width:210px;padding:20px}
+.side a{color:#fff;text-decoration:none;display:block;padding:10px;border-radius:8px}.side a:hover{background:#ffffff33}
+.main{flex:1;padding:25px}.cards{display:flex;gap:15px;flex-wrap:wrap}.card{background:#fff;padding:20px;border-radius:12px;width:200px}
+.card h1{font-size:36px;margin:5px 0}.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
+.menu div{background:#fff;padding:20px;border-radius:12px;text-align:center;cursor:pointer}
+table{width:100%;background:#fff;border-collapse:collapse;margin-top:15px}th,td{padding:10px;border:1px solid #ddd;text-align:left}th{background:#1e40af;color:#fff}
+@media(max-width:700px){.side{width:70px}.side span{display:none}}
+</style></head><body>
+
+<div id="loginPage" class="login">
+<h2>🔧 SISTEM INFORMASI BENGKEL</h2>
+<p>Herman Halawa<br>NIM: 2025101019 | TI B<br>Universitas Nias Raya</p>
+<input id="u" placeholder="Username">
+<input id="p" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="msg" style="color:red"></p>
+<small>Admin: admin / admin123<br>Pelanggan: pelanggan / pelanggan123</small>
+</div>
+
+<div id="app" class="layout" style="display:none">
+<div class="side"><h3>🔧 <span>BENGKEL HERMAN</span></h3>
+<a href="#" onclick="show('dash')">🏠 <span>Dashboard</span></a>
+<a href="#" onclick="show('pelanggan')">👥 <span>Pelanggan</span></a>
+<a href="#" onclick="show('kendaraan')">🚗 <span>Kendaraan</span></a>
+<a href="#" onclick="show('mekanik')">🧑‍🔧 <span>Mekanik</span></a>
+<a href="#" onclick="show('layanan')">🛠️ <span>Layanan</span></a>
+<a href="#" onclick="show('sparepart')">📦 <span>Sparepart</span></a>
+<a href="#" onclick="show('servis')">📋 <span>Servis</span></a>
+<a href="#" onclick="show('pembayaran')">💳 <span>Pembayaran</span></a>
+<a href="#" onclick="location.reload()">🚪 <span>Logout</span></a></div>
+
+<div class="main">
+<div id="dash"><h2 id="welcome"></h2><p>Sistem Informasi Bengkel - Kelola data pelanggan, kendaraan, mekanik, layanan, sparepart, servis dan pembayaran.</p>
+<div class="cards"><div class="card">📦 Sparepart<h1>5</h1></div><div class="card">📋 Servis<h1>4</h1></div><div class="card">👥 Pelanggan<h1>4</h1></div><div class="card">🚗 Kendaraan<h1>4</h1></div></div>
+<h3>Menu Pengelolaan Data</h3><div class="menu">
+<div onclick="show('pelanggan')">👥<br>Pelanggan</div><div onclick="show('kendaraan')">🚗<br>Kendaraan</div>
+<div onclick="show('mekanik')">🧑‍🔧<br>Mekanik</div><div onclick="show('layanan')">🛠️<br>Layanan</div>
+<div onclick="show('sparepart')">📦<br>Sparepart</div><div onclick="show('servis')">📋<br>Servis</div>
+<div onclick="show('pembayaran')">💳<br>Pembayaran</div></div></div>
+
+<div id="content"></div>
+</div></div>
+
+<script>
+const data={
+pelanggan:[["ID","Nama","No HP","Alamat"],["1","Budi Santoso","081234567890","Gunungsitoli"],["2","Siti Aminah","082345678901","Nias Selatan"],["3","Andi Pratama","083456789012","Telukdalam"],["4","Rina Halawa","084567890123","Lolowa'u"]],
+kendaraan:[["ID","Pelanggan","Merk","Plat"],["1","Budi Santoso","Honda Beat","BB 1234 XY"],["2","Siti Aminah","Yamaha NMAX","BB 5678 AB"],["3","Andi Pratama","Toyota Avanza","BB 9012 CD"],["4","Rina Halawa","Honda Vario","BB 3456 EF"]],
+mekanik:[["ID","Nama","Keahlian","No HP"],["1","Joko Susilo","Mesin Motor","081111111111"],["2","Dedi Kurnia","Mesin Mobil","082222222222"],["3","Rudi Hartono","Kelistrikan","083333333333"]],
+layanan:[["ID","Layanan","Harga"],["1","Ganti Oli","Rp 50.000"],["2","Servis Ringan","Rp 100.000"],["3","Tune Up","Rp 150.000"],["4","Ganti Ban","Rp 75.000"]],
+sparepart:[["ID","Nama","Stok","Harga"],["1","Oli Mesin","20","Rp 45.000"],["2","Busi","30","Rp 25.000"],["3","Kampas Rem","15","Rp 60.000"],["4","Ban Luar","10","Rp 180.000"],["5","Aki Motor","8","Rp 220.000"]],
+servis:[["ID","Pelanggan","Layanan","Status"],["1","Budi Santoso","Ganti Oli","Selesai"],["2","Siti Aminah","Servis Ringan","Proses"],["3","Andi Pratama","Tune Up","Selesai"],["4","Rina Halawa","Ganti Ban","Menunggu"]],
+pembayaran:[["ID","Pelanggan","Total","Status"],["1","Budi Santoso","Rp 95.000","Lunas"],["2","Siti Aminah","Rp 100.000","Belum Lunas"],["3","Andi Pratama","Rp 150.000","Lunas"],["4","Rina Halawa","Rp 255.000","Lunas"]]
+};
+function login(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim();
+if((u=='admin'&&p=='admin123')||(u=='pelanggan'&&p=='pelanggan123')){
+document.getElementById('loginPage').style.display='none';document.getElementById('app').style.display='flex';
+document.getElementById('welcome').innerText='Halo, '+u+' 👋';
+}else{document.getElementById('msg').innerText='Username / Password salah!';}}
+function show(k){let d=document.getElementById('dash'),c=document.getElementById('content');
+if(k=='dash'){d.style.display='block';c.innerHTML='';return;}
+d.style.display='none';let rows=data[k],html='<h2>Data '+k+'</h2><table>';
+rows.forEach((r,i)=>{html+='<tr>'+r.map(x=>i==0?'<th>'+x+'</th>':'<td>'+x+'</td>').join('')+'</tr>';});
+c.innerHTML=html+'</table>';}
+</script></body></html>
